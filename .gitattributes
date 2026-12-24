@@ -1,0 +1,5 @@
+# Normalise line endings so the repo stays clean across Windows/Linux and
+# filesystems without permission bits (this project is developed on FAT32).
+* text=auto eol=lf
+*.png binary
+*.csv text eol=lf

@@ -1,0 +1,211 @@
+{
+  "split": {
+    "kind": "scaffold",
+    "seed": null,
+    "sizes": {
+      "train": 781,
+      "validation": 112,
+      "test": 224
+    },
+    "train_test_scaffold_overlap": 0
+  },
+  "feature_columns": [
+    "mol_weight",
+    "num_h_donors",
+    "num_h_acceptors",
+    "tpsa",
+    "logp",
+    "num_rotatable_bonds",
+    "ring_count",
+    "heavy_atom_count",
+    "fraction_csp3"
+  ],
+  "results": {
+    "mean": {
+      "metrics": {
+        "train": {
+          "mae": 1.6312985158067483,
+          "rmse": 2.0644989052153004,
+          "r2": 0.0,
+          "n": 781
+        },
+        "validation": {
+          "mae": 1.6696944164989937,
+          "rmse": 2.020064737442325,
+          "r2": -0.025820136937374505,
+          "n": 112
+        },
+        "test": {
+          "mae": 1.7238165241448693,
+          "rmse": 2.2889711982297056,
+          "r2": -0.2283395308031284,
+          "n": 224
+        }
+      }
+    },
+    "random_forest": {
+      "metrics": {
+        "train": {
+          "mae": 0.18746019373402992,
+          "rmse": 0.2658362280908369,
+          "r2": 0.9834194467193689,
+          "n": 781
+        },
+        "validation": {
+          "mae": 0.6503670425233664,
+          "rmse": 0.8120262222005047,
+          "r2": 0.8342396128002868,
+          "n": 112
+        },
+        "test": {
+          "mae": 0.8136893508355482,
+          "rmse": 1.0592030130574315,
+          "r2": 0.7369755097497386,
+          "n": 224
+        }
+      },
+      "uncertainty": {
+        "spearman_abs_error_vs_std": 0.14911273181424217,
+        "spearman_pvalue": 0.02563343436263967,
+        "pearson_abs_error_vs_std": 0.2624937852313376,
+        "coverage": {
+          "68": 0.5758928571428571,
+          "95": 0.8482142857142857
+        },
+        "mean_interval_width": {
+          "68": 1.5764420868488123,
+          "95": 3.1069890098956896
+        },
+        "binned_error_by_uncertainty": [
+          {
+            "bin": 0,
+            "n": 45,
+            "mean_predicted_std": 0.5048001726475069,
+            "mae": 0.6119658206343037,
+            "rmse": 0.8070406487294283
+          },
+          {
+            "bin": 1,
+            "n": 45,
+            "mean_predicted_std": 0.650337461503858,
+            "mae": 0.7015177950841341,
+            "rmse": 0.909482449811803
+          },
+          {
+            "bin": 2,
+            "n": 45,
+            "mean_predicted_std": 0.7667321948423717,
+            "mae": 1.0014665580567592,
+            "rmse": 1.1982018999975392
+          },
+          {
+            "bin": 3,
+            "n": 45,
+            "mean_predicted_std": 0.8737584484684575,
+            "mae": 0.8552934411896747,
+            "rmse": 1.049256620684663
+          },
+          {
+            "bin": 4,
+            "n": 44,
+            "mean_predicted_std": 1.175959524799307,
+            "mae": 0.9001239071305353,
+            "rmse": 1.266962731959914
+          }
+        ],
+        "mean_predicted_std": 0.7926138016828939,
+        "rms_error": 1.0592030130574315
+      },
+      "uncertainty_kind": "ensemble_spread"
+    },
+    "gpr": {
+      "metrics": {
+        "train": {
+          "mae": 0.20675773670599415,
+          "rmse": 0.2780014748843129,
+          "r2": 0.9818671993844607,
+          "n": 781
+        },
+        "validation": {
+          "mae": 0.644935246822204,
+          "rmse": 0.8330738732642393,
+          "r2": 0.8255352575478503,
+          "n": 112
+        },
+        "test": {
+          "mae": 0.8631864562765933,
+          "rmse": 1.1494501477171557,
+          "r2": 0.6902451939803304,
+          "n": 224
+        }
+      },
+      "uncertainty": {
+        "spearman_abs_error_vs_std": 0.3265138777647683,
+        "spearman_pvalue": 5.81970187530024e-07,
+        "pearson_abs_error_vs_std": 0.42103074940229857,
+        "coverage": {
+          "68": 0.6919642857142857,
+          "95": 0.9285714285714286
+        },
+        "mean_interval_width": {
+          "68": 2.1713927748325843,
+          "95": 4.279569508993175
+        },
+        "binned_error_by_uncertainty": [
+          {
+            "bin": 0,
+            "n": 45,
+            "mean_predicted_std": 0.591727698358433,
+            "mae": 0.6221787781868244,
+            "rmse": 0.8023766803677738
+          },
+          {
+            "bin": 1,
+            "n": 45,
+            "mean_predicted_std": 0.7434330628967688,
+            "mae": 0.5937543240611728,
+            "rmse": 0.7919680593451519
+          },
+          {
+            "bin": 2,
+            "n": 45,
+            "mean_predicted_std": 0.9318745025062066,
+            "mae": 0.7355865807829438,
+            "rmse": 0.9302606665138096
+          },
+          {
+            "bin": 3,
+            "n": 45,
+            "mean_predicted_std": 1.2189452672332892,
+            "mae": 0.9788675173561318,
+            "rmse": 1.1786141020554377
+          },
+          {
+            "bin": 4,
+            "n": 44,
+            "mean_predicted_std": 1.9927772472387906,
+            "mae": 1.3974168679213328,
+            "rmse": 1.7665296000295463
+          }
+        ],
+        "mean_predicted_std": 1.0917469766663757,
+        "rms_error": 1.1494501477171557
+      },
+      "uncertainty_kind": "posterior"
+    }
+  },
+  "environment": {
+    "python": "3.10.7",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "sklearn": "1.7.2",
+      "matplotlib": "3.10.9",
+      "rdkit": "2026.09.2"
+    },
+    "git_commit": null
+  }
+}

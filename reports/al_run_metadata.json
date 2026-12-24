@@ -1,0 +1,54 @@
+{
+  "config": {
+    "model": "gpr",
+    "strategies": [
+      "random",
+      "uncertainty"
+    ],
+    "n_initial": 50,
+    "batch_size": 25,
+    "n_rounds": 16,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "evaluate_uncertainty_each_round": true
+  },
+  "split": {
+    "kind": "scaffold",
+    "seed": null,
+    "sizes": {
+      "train": 781,
+      "validation": 112,
+      "test": 224
+    }
+  },
+  "feature_columns": [
+    "mol_weight",
+    "num_h_donors",
+    "num_h_acceptors",
+    "tpsa",
+    "logp",
+    "num_rotatable_bonds",
+    "ring_count",
+    "heavy_atom_count",
+    "fraction_csp3"
+  ],
+  "environment": {
+    "python": "3.10.7",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "sklearn": "1.7.2",
+      "matplotlib": "3.10.9",
+      "rdkit": "2026.09.2"
+    },
+    "git_commit": null
+  }
+}

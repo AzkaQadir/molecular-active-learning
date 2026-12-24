@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Raw downloads are reproducible from data.py; the prepared table and its
+# provenance record are the artefacts worth keeping, and they are small.
+data/raw/
+reports/runs/
+
+.DS_Store
+Thumbs.db

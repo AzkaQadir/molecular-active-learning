@@ -1,0 +1,48 @@
+# Default experiment configuration.
+#
+# Everything that changes a result lives here, so a run can be described by
+# "default.yaml at commit <sha>" rather than by a list of command-line flags.
+
+data:
+  raw_path: data/raw/delaney-processed.csv
+  prepared_path: data/prepared/esol_prepared.csv
+  provenance_path: data/prepared/provenance.json
+  # mean | first | drop -- how to handle records sharing a canonical structure.
+  duplicate_policy: mean
+
+split:
+  # scaffold          : deterministic Bemis-Murcko, largest groups to train
+  # random_scaffold   : scaffold groups shuffled by seed (use for seed variation)
+  # random            : plain row shuffle (optimistic; for contrast only)
+  kind: scaffold
+  frac_train: 0.70
+  frac_validation: 0.10
+  frac_test: 0.20
+  seed: 0
+
+baselines:
+  models:
+    - mean
+    - random_forest
+    - gpr
+  # Nominal two-sided coverage levels for the uncertainty report.
+  coverage_levels: [0.68, 0.95]
+  uncertainty_bins: 5
+
+active_learning:
+  # GPR is the default because it is the model with a principled predictive
+  # variance. random_forest works too (ensemble spread) and is much faster.
+  model: gpr
+  strategies:
+    - random
+    - uncertainty
+  n_initial: 50
+  batch_size: 25
+  n_rounds: 16          # budget = 50 + 25*16 = 450 labelled molecules
+  seeds: [0, 1, 2, 3, 4]
+  evaluate_uncertainty_each_round: true
+
+output:
+  reports_dir: reports
+  figures_dir: reports/figures
+  metric: rmse          # primary metric for learning-curve figures

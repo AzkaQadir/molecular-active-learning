@@ -1,0 +1,57 @@
+{
+  "source_url": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/delaney-processed.csv",
+  "source_sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+  "target_column": "measured log solubility in mols per litre",
+  "target_units": "log10(mol/L)",
+  "duplicate_policy": "mean",
+  "n_raw": 1128,
+  "n_missing_target": 0,
+  "n_unparseable_smiles": 0,
+  "n_duplicate_structures_collapsed": 11,
+  "n_final": 1117,
+  "dropped_columns": [
+    "ESOL predicted log solubility in mols per litre",
+    "Minimum Degree",
+    "Molecular Weight",
+    "Number of H-Bond Donors",
+    "Number of Rings",
+    "Number of Rotatable Bonds",
+    "Polar Surface Area"
+  ],
+  "unparseable_smiles": [],
+  "feature_names": [
+    "mol_weight",
+    "num_h_donors",
+    "num_h_acceptors",
+    "tpsa",
+    "logp",
+    "num_rotatable_bonds",
+    "ring_count",
+    "heavy_atom_count",
+    "fraction_csp3"
+  ],
+  "feature_validation": {
+    "non_finite": [],
+    "constant": []
+  },
+  "target_summary": {
+    "mean": -3.0500581915846015,
+    "std": 2.095456965333364,
+    "min": -11.6,
+    "max": 1.58
+  },
+  "environment": {
+    "python": "3.10.7",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "sklearn": "1.7.2",
+      "matplotlib": "3.10.9",
+      "rdkit": "2026.09.2"
+    },
+    "git_commit": null
+  }
+}
